@@ -1,0 +1,74 @@
+package com.cybage.demo.CBT.dto;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Schema(
+        name = "User Profile POST",
+        description = "Schema to hold the User Profile when using POST/PUT"
+)
+@Data
+public class UserPostDto {
+    @Schema(
+            description = "Name of the User", example = "John Doe"
+    )
+    @NotEmpty(message = "Name cannot be null or empty")
+    private String userName;
+    @Schema(
+            description = "Email of the User", example = "johndoe@test.com"
+    )
+    @NotEmpty(message = "Email cannot be null or empty")
+    @Email(message = "Email address should be a valid value")
+    private String userEmail;
+    @Schema(
+            description = "Password of the User", example = "*******"
+    )
+    @NotEmpty(message = "Password cannot be null or empty")
+    @Size(min = 5, message = "Password should be more than 5 characters")
+    private String userPassword;
+    @Schema(
+            description = "Contact of the User", example = "9078563412"
+    )
+    @NotEmpty(message = "Contact cannot be null or empty")
+    @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile Number must be 10 digits")
+    private String userContactNo;
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
+
+    public String getUserEmail() {
+        return userEmail;
+    }
+
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
+
+    public String getUserPassword() {
+        return userPassword;
+    }
+
+    public void setUserPassword(String userPassword) {
+        this.userPassword = userPassword;
+    }
+
+    public String getUserContactNo() {
+        return userContactNo;
+    }
+
+    public void setUserContactNo(String userContactNo) {
+        this.userContactNo = userContactNo;
+    }
+
+    public UserPostDto() {
+    }
+}

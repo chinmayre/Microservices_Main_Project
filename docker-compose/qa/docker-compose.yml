@@ -1,0 +1,114 @@
+services:
+  rabbit:
+    image: rabbitmq:3.12-management
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: rabbitmq-diagnostics check_port_connectivity
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
+  configserver:
+    image: "chinmayrele/configserver:s1"
+    container_name: configserver-ms
+    ports:
+      - "8085:8085"
+
+    depends_on:
+      rabbit:
+        condition: service_healthy
+    healthcheck:
+      test: "curl --fail --silent localhost:8085/actuator/health/readiness | grep UP || exit 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    extends:
+      file: common-config.yml
+      service: microservice-base-config
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 700m
+#    networks:
+#      - chinmayre
+
+  products:
+    image: "chinmayrele/products:s1"
+    container_name: products-ms
+    ports:
+      - "8081:8081"
+
+    depends_on:
+      configserver:
+        condition: service_healthy
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 700m
+#    networks:
+#      - chinmayre
+    environment:
+      SPRING_APPLICATION_NAME: "PRODUCT-SERVICE"
+#      SPRING_CONFIG_IMPORT: "configserver:http://configserver:8085/"
+#      SPRING_PROFILE_ACTIVE: default
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config
+
+  orders:
+    image: "chinmayrele/orders:s1"
+    container_name: orders-ms
+    ports:
+      - "8083:8083"
+
+    depends_on:
+      configserver:
+        condition: service_healthy
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 700m
+#    networks:
+#      - chinmayre
+    environment:
+      SPRING_APPLICATION_NAME: "ORDER-SERVICE"
+#      SPRING_CONFIG_IMPORT: "configserver:http://configserver:8085/"
+#      SPRING_PROFILE_ACTIVE: default
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config
+
+  user-profiles:
+    image: "chinmayrele/user-profile:s1"
+    container_name: user-profile-ms
+    ports:
+      - "8082:8082"
+
+    depends_on:
+      configserver:
+        condition: service_healthy
+#    deploy:
+#      resources:
+#        limits:
+#          memory: 700m
+#    networks:
+#      - chinmayre
+    environment:
+      SPRING_APPLICATION_NAME: "USER-SERVICE"
+#      SPRING_CONFIG_IMPORT: "configserver:http://configserver:8085/"
+#      SPRING_PROFILE_ACTIVE: default
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config
+
+networks:
+  chinmayre:
+    driver: "bridge"

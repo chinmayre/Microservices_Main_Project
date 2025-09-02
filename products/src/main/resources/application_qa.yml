@@ -1,0 +1,16 @@
+build:
+  version: "2.0"
+
+spring:
+  config:
+    activate:
+      on-profile: "qa"
+
+accounts:
+  message: "Welcome to QA YML Products Microservice related local APIs"
+  contactDetails:
+    name: "QA Developer"
+    email: "qadev@gmail.com"
+  onCallSupport:
+    - 0987654321
+    - 1234567890

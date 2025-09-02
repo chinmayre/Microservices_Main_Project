@@ -1,0 +1,36 @@
+build:
+  version: "3.0"
+
+
+spring:
+  profiles:
+    active: "prod"
+
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+#spring:
+#  config:
+#    import:
+#      - "application_qa.yml"
+#      - "application_prod.yml"
+
+
+
+#accounts:
+#  message: "Welcome to Products Microservice related local APIs"
+#  contactDetails:
+#    name: "John Doe"
+#    email: "johndoe@gmail.com"
+#  onCallSupport:
+#    - 9404372648
+#    - 9078563412

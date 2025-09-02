@@ -1,0 +1,16 @@
+build:
+  version: "1.0"
+
+spring:
+  config:
+    activate:
+      on-profile: "prod"
+
+accounts:
+  message: "Welcome to PROD YML Products Microservice related local APIs"
+  contactDetails:
+    name: "PROD DEV"
+    email: "proddev@gmail.com"
+  onCallSupport:
+    - 8079574624
+    - 7069584736

@@ -1,0 +1,54 @@
+<configuration>
+
+    <appender name="myConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+<!--        CONSOLE APPENDER WILL PRINT LOGS IN THE CONSOLE-->
+        <encoder>
+            <pattern>
+                %d{HH:mm:ss.SSS} {thread} %-5level %logger{36} - %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <!--        FILE APPENDER WILL CREATE A FILE AND PRINT THE LOGS THERE-->
+    <appender name="myFileAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>
+            <!--            PATH WHERE THE log FILE SHOULD BE CREATED -->
+            journalCBT.log
+        </file>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+<!--            THIS WILL GIVE NEW LOGGER FILE EVERY MINUTE-->
+            <fileNamePattern>journalApp-%d{yy-MM-dd_HH-mm}.%i.log</fileNamePattern>
+<!--            THIS WILL BE DAILY ROLL OVER-->
+<!--            <filenamePattern>journalApp-%d{yy-MM-dd}.log</filenamePattern>-->
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>10</maxHistory>
+
+        </rollingPolicy>
+        <encoder>
+            <pattern>
+                %d{yy-MM-dd HH:mm:ss.SSS} {thread} %-5level %logger{36} ----- %msg%n
+            </pattern>
+        </encoder>
+    </appender>
+
+<!--    <appender name="myFileAppender" class="ch.qos.logback.core.FileAppender">-->
+<!--&lt;!&ndash;        FILE APPENDER WILL CREATE A FILE AND PRINT THE LOGS THERE&ndash;&gt;-->
+<!--        <file>-->
+<!--&lt;!&ndash;            PATH WHERE THE log FILE SHOULD BE CREATED &ndash;&gt;-->
+<!--            journalCBT.log-->
+<!--        </file>-->
+<!--        -->
+<!--        <encoder>-->
+<!--            <pattern>-->
+<!--                %d{yy-MM-dd HH:mm:ss.SSS} {thread} %-5level %logger{36} -&#45;&#45;&#45;&#45; %msg%n-->
+<!--            </pattern>-->
+<!--        </encoder>-->
+<!--    </appender>-->
+
+<!--    WE WILL USE THE "APPENDER" IN THE ROOT AS WE WROTE IN application.properties FILE -->
+    <root level="INFO">
+        <appender-ref ref="myConsoleAppender" />
+        <appender-ref ref="myFileAppender" />
+    </root>
+</configuration>
