@@ -19,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 //import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -45,7 +46,7 @@ public class UserController {
             responseCode = "201",
             description = "HTTP Status Created!"
     )
-//    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasRole('USER')")
     @PostMapping(path = "createUserProfile")
     public ResponseEntity<ResponseDto> createUserProfile(@Valid @RequestBody UserPostDto userProfileDto) {
         if (Objects.isNull(userProfileDto) || userProfileDto.getUserName().isEmpty() || userProfileDto.getUserEmail().isEmpty() || userProfileDto.getUserPassword().isEmpty() || userProfileDto.getUserContactNo().isEmpty() || Objects.isNull(userProfileDto.getUserName()) || Objects.isNull(userProfileDto.getUserEmail()) || Objects.isNull(userProfileDto.getUserPassword()) || Objects.isNull(userProfileDto.getUserContactNo())) {
@@ -63,7 +64,7 @@ public class UserController {
             responseCode = "200",
             description = "HTTP Status OK!"
     )
-//    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasRole('USER')")
     @GetMapping(path = "getAllUserProfile")
     public ResponseEntity<ResponseDto> getAllUserProfileData() {
         List<UserProfileDto> allUserProfiles = userProfileService.getAllUserProfile();
@@ -78,7 +79,7 @@ public class UserController {
             responseCode = "200",
             description = "HTTP Status OK!"
     )
-//    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasRole('USER')")
     @GetMapping(path = "getSingleUserProfile")
     public ResponseEntity<ResponseDto> getSingleUserProfile(@RequestParam("userId") Long userId) {
         UserProfileDto userProfile = userProfileService.getSingleUserProfile(userId);
@@ -102,7 +103,7 @@ public class UserController {
                     )
             )
     })
-//    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasRole('USER')")
     @PutMapping(path = "updateUserProfile")
     public ResponseEntity<ResponseDto> updateUserProfile(@Valid @RequestBody UserPostDto userProfileDto, @RequestParam("userId") Long userId) {
         UserProfileDto userProfile = userProfileService.updateUserProfile(userProfileDto, userId);
@@ -126,7 +127,7 @@ public class UserController {
                     )
             )
     })
-//    @PreAuthorize("hasRole('USER')")
+    @PreAuthorize("hasRole('USER')")
     @DeleteMapping(path = "deleteUserProfile")
     public ResponseEntity<ResponseDto> deleteUserProfile(@RequestParam("userId") Long userId) {
         userProfileService.deleteUserProfile(userId);

@@ -20,6 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 //import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -44,7 +45,7 @@ public class ProductController {
             responseCode = "201",
             description = "HTTP Status Created!"
     )
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping(path = "createProduct")
     public ResponseEntity<ResponseDto> createNewProduct(@Valid @RequestBody ProductPostDto productDto) {
         System.out.println("IN THE CONTROLLER");
@@ -60,7 +61,7 @@ public class ProductController {
             responseCode = "200",
             description = "HTTP Status OK!"
     )
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping(path = "getAllProducts")
     public ResponseEntity<ResponseDto> getAllProducts() {
         System.out.println("IN THE CONTROLLER");
@@ -76,7 +77,7 @@ public class ProductController {
             responseCode = "200",
             description = "HTTP Status OK!"
     )
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping(path = "getSingleProduct")
     public ResponseEntity<ResponseDto> getSingleProduct(@RequestParam("prodId") Long prodId) {
         ProductDto product = productService.getSingleProduct(prodId);
@@ -100,7 +101,7 @@ public class ProductController {
                     )
             )
     })
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping(path = "updateSingleProduct")
     public ResponseEntity<ResponseDto> updateSingleProduct(@Valid @RequestBody ProductPostDto productDto, @RequestParam("prodId") Long prodId) {
         ProductDto product = productService.updateSingleProduct(productDto, prodId);
@@ -124,7 +125,7 @@ public class ProductController {
                     )
             )
     })
-//    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping(path = "deleteProduct")
     public ResponseEntity<ResponseDto> deleteProduct(@RequestParam("prodId") Long prodId) {
         productService.deleteSingleProduct(prodId);
